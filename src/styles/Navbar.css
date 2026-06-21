@@ -1,0 +1,138 @@
+.abii-nav {
+	position: fixed;
+	height: 62px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 36px;
+	background: #0616297a;
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+	z-index: 100;
+	transition: background 0.3s ease, border-color 0.3s ease;
+	top: 16px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: calc(100% - 42px);
+	max-width: 1300px;
+	border-radius: 20px;
+}
+
+.abii-nav.scrolled {
+	background: rgba(6, 22, 41, 0.92);
+	border-bottom-color: rgba(53, 193, 222, 0.12);
+}
+
+.nav-logo {
+	font-family: 'DM Serif Display', serif;
+	width: 24px;
+	height: 10px;
+	color: #ffffff;
+	letter-spacing: -0.02em;
+	text-decoration: none;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+
+
+.nav-logo span {
+	color: #35c1de;
+}
+
+.nav-links {
+	display: flex;
+	align-items: center;
+	gap: 28px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	position: absolute;
+	left: 50%;
+	transform: translateX(-50%);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;
+  height: 1.5px;
+  background: var(--cyan);
+  transform: translateX(-50%);
+  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 2px;
+}
+
+.nav-link.active::after {
+  width: 100%;
+  animation: navLineIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes navLineIn {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+.nav-links a {
+	color: #ffffff;
+	text-decoration: none;
+	font-family: 'Inter', sans-serif;
+	font-size: 13px;
+	font-weight: 400;
+	letter-spacing: 0.01em;
+	transition: color 0.2s;
+}
+
+.nav-links a:hover {
+	color: var(--abii-cyan);
+}
+
+.nav-logo-img {
+  height: 35px;
+  width: auto;
+  display: block;
+}
+
+.nav-cta {
+	display: flex;
+	align-items: center;
+	background: rgba(255, 255, 255, 0.12) !important;
+	border: 1px solid rgba(255, 255, 255, 0.2) !important;
+	color: #ffffff !important;
+	padding: 7px 18px !important;
+	border-radius: 100px !important;
+	font-size: 12px !important;
+	font-weight: 500 !important;
+	transition: background 0.2s !important;
+}
+
+.nav-cta:hover {
+	background: var(--abii-blue) !important;
+	color: #fff !important;
+}
+
+.nav-mobile-toggle {
+	display: none;
+	background: none;
+	border: none;
+	cursor: pointer;
+	padding: 4px;
+	color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 768px) {
+	.nav-links {
+		display: none;
+	}
+
+	.nav-mobile-toggle {
+		display: flex;
+	}
+}

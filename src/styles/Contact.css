@@ -1,0 +1,170 @@
+ @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --blue: #0e4dab;
+    --cyan: #35c1de;
+    --abyss: #061629;
+    --mid: #0b2347;
+    --surface: rgba(255,255,255,0.04);
+    --border: rgba(53,193,222,0.12);
+    --text: rgba(255,255,255,0.68);
+    --muted: rgba(255,255,255,0.38);
+  }
+
+  .contact-page { font-family: 'Inter', sans-serif; background: var(--abyss); color: #fff; }
+
+  .page-hero {
+    background: linear-gradient(135deg, var(--abyss) 0%, #0b2b6b 60%, #0d3580 100%);
+    padding: 10rem 5vw 6rem; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .page-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(53,193,222,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(53,193,222,0.04) 1px, transparent 1px);
+    background-size: 60px 60px; pointer-events: none;
+  }
+  .page-hero-inner { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center;
+    background: rgba(53,193,222,0.1); border: 1px solid rgba(53,193,222,0.25);
+    border-radius: 100px; padding: 5px 14px;
+    font-size: 10px; font-weight: 600; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--cyan); margin-bottom: 1.25rem;
+  }
+
+  .page-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    line-height: 1.1; letter-spacing: -0.02em;
+    color: #fff; margin-bottom: 1.25rem; font-weight: 400;
+  }
+  .page-title em { font-style: italic; color: var(--cyan); }
+
+  .page-subtitle { font-size: 15px; line-height: 1.7; color: var(--text); font-weight: 300; }
+
+  /* CONTACT BODY */
+  .contact-body {
+    padding: 7rem 5vw;
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+  }
+
+  /* FORM */
+  .form-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem; font-weight: 400; color: #fff; margin-bottom: 1.75rem;
+  }
+  .form-title em { font-style: italic; color: var(--cyan); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+
+  .form-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .form-input, .form-select, .form-textarea {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 14px; color: #fff;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--muted); }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: rgba(53,193,222,0.45);
+    background: rgba(53,193,222,0.04);
+  }
+
+  .form-select {
+    appearance: none; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2335c1de' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+  .form-select option { background: #0b2347; color: #fff; }
+
+  .form-textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+
+  .btn-submit {
+    width: 100%; padding: 14px;
+    background: var(--cyan); color: var(--abyss);
+    border: none; border-radius: 10px;
+    font-size: 14px; font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.02em; cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    margin-top: 0.5rem;
+  }
+  .btn-submit:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(53,193,222,0.28);
+  }
+
+  .btn-submit.sent {
+    background: rgba(53,193,222,0.15);
+    border: 1px solid rgba(53,193,222,0.3);
+    color: var(--cyan);
+  }
+
+  /* RIGHT SIDE */
+  .why-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem; font-weight: 400; color: #fff; margin-bottom: 1.75rem;
+  }
+  .why-title em { font-style: italic; color: var(--cyan); }
+
+  .why-list { display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2rem; }
+
+  .why-item { display: flex; gap: 1rem; align-items: flex-start; }
+
+  .why-bar {
+    width: 2px; flex-shrink: 0; margin-top: 3px;
+    align-self: stretch; min-height: 40px;
+    background: linear-gradient(to bottom, var(--cyan), rgba(53,193,222,0.2));
+    border-radius: 2px;
+  }
+
+  .why-item-title {
+    font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px;
+  }
+  .why-item-body { font-size: 13px; line-height: 1.65; color: var(--text); font-weight: 300; }
+
+  .testimonial-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.75rem;
+    position: relative; overflow: hidden;
+  }
+  .testimonial-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--cyan), transparent);
+  }
+
+  .testimonial-label {
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--cyan); font-weight: 600; margin-bottom: 1rem;
+  }
+
+  .testimonial-quote {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem; font-style: italic;
+    line-height: 1.6; color: rgba(255,255,255,0.85);
+    margin-bottom: 1.25rem;
+  }
+
+  .testimonial-author { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .testimonial-author strong { color: rgba(255,255,255,0.7); font-weight: 500; }
+
+  @media (max-width: 768px) {
+    .contact-body { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
